@@ -1,131 +1,126 @@
 'use client'
 
-import { Card } from '@/components/ui/card'
 import Link from 'next/link'
-import { ShieldCheckIcon, BrainIcon, LockIcon, ZapIcon } from 'lucide-react'
+import { ShieldCheckIcon, BrainIcon, LockIcon, ZapIcon, CheckIcon } from 'lucide-react'
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="border-b border-border sticky top-0 z-50 bg-background/95 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShieldCheckIcon className="w-6 h-6 text-primary" />
-            <span className="text-xl font-bold text-foreground">TruthVerify</span>
+      <nav className="apple-nav sticky top-0 z-50">
+        <div className="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <ShieldCheckIcon className="w-5 h-5 text-primary transition-transform group-hover:scale-105" />
+            <span className="text-sm font-semibold text-foreground tracking-tight">TruthVerify</span>
+          </Link>
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Home</Link>
+            <Link href="/detect" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Detect</Link>
+            <Link href="/about" className="text-sm text-foreground font-medium transition-colors hover:text-primary">About</Link>
+            <Link href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</Link>
           </div>
-          <div className="flex items-center gap-6">
-            <Link href="/" className="text-foreground hover:text-primary transition">Home</Link>
-            <Link href="/detect" className="text-foreground hover:text-primary transition">Detect</Link>
-            <Link href="/about" className="text-foreground hover:text-primary transition font-semibold text-primary">About</Link>
-            <Link href="/contact" className="text-foreground hover:text-primary transition">Contact</Link>
-          </div>
+          <Link href="/detect" className="apple-btn text-sm">
+            Try Now
+          </Link>
         </div>
       </nav>
 
-      {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold mb-4">About TruthVerify</h1>
-          <p className="text-lg text-muted-foreground">
-            Fighting misinformation with advanced AI technology
+      <main className="max-w-3xl mx-auto px-6 py-16">
+        <div className="mb-14">
+          <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-3">About</p>
+          <h1 className="text-4xl font-semibold text-foreground mb-4 tracking-tight">Built to combat misinformation.</h1>
+          <p className="text-lg text-muted-foreground leading-relaxed font-normal">
+            In a world where false information spreads in seconds, TruthVerify gives you the tools to separate fact from fiction.
           </p>
         </div>
 
-        <div className="space-y-8">
-          {/* Mission */}
-          <Card className="bg-card border-border p-8">
-            <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              TruthVerify is dedicated to combating the spread of misinformation and fake news. In an era where false information spreads rapidly, we leverage cutting-edge AI technology to help users verify information credibility and make informed decisions. Our mission is to build a more informed and trustworthy information ecosystem.
+        <div className="space-y-6">
+          <div className="apple-card p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-3">Our Mission</h2>
+            <p className="text-muted-foreground leading-relaxed text-sm">
+              TruthVerify is dedicated to combating the spread of misinformation and fake news. We leverage cutting-edge AI technology to help users verify information credibility and make informed decisions. Our mission is to build a more informed and trustworthy information ecosystem — one analysis at a time.
             </p>
-          </Card>
+          </div>
 
-          {/* Technology */}
-          <Card className="bg-card border-border p-8">
-            <h2 className="text-2xl font-bold mb-6">How It Works</h2>
+          <div className="apple-card p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-6">How It Works</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="flex gap-4">
-                <BrainIcon className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold mb-2">AI Analysis</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Advanced machine learning models analyze text for linguistic patterns, emotional manipulation, and factual inconsistencies.
-                  </p>
+              {[
+                {
+                  icon: BrainIcon,
+                  color: 'text-blue-500',
+                  bg: 'bg-blue-50',
+                  label: 'AI Analysis',
+                  desc: 'Advanced machine learning models analyze text for linguistic patterns, emotional manipulation, and factual inconsistencies.',
+                },
+                {
+                  icon: LockIcon,
+                  color: 'text-emerald-500',
+                  bg: 'bg-emerald-50',
+                  label: 'Privacy First',
+                  desc: 'Your data is processed securely and never stored or shared with third parties. Zero retention policy.',
+                },
+                {
+                  icon: ZapIcon,
+                  color: 'text-amber-500',
+                  bg: 'bg-amber-50',
+                  label: 'Real-Time Results',
+                  desc: 'Get instant credibility scores and detailed analysis in seconds, powered by Google Gemini.',
+                },
+                {
+                  icon: ShieldCheckIcon,
+                  color: 'text-purple-500',
+                  bg: 'bg-purple-50',
+                  label: 'High Accuracy',
+                  desc: 'Continuously trained on verified datasets to improve detection accuracy over time.',
+                },
+              ].map(({ icon: Icon, color, bg, label, desc }) => (
+                <div key={label} className="flex gap-4">
+                  <div className={`inline-flex p-2.5 rounded-xl ${bg} flex-shrink-0 h-fit`}>
+                    <Icon className={`w-4 h-4 ${color}`} />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">{label}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex gap-4">
-                <LockIcon className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold mb-2">Privacy First</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Your data is processed securely and never stored or shared with third parties.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <ZapIcon className="w-8 h-8 text-secondary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold mb-2">Real-Time Results</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Get instant credibility scores and detailed analysis in seconds.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <ShieldCheckIcon className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold mb-2">Accuracy</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Continuously trained on verified datasets to improve detection accuracy.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
-          </Card>
+          </div>
 
-          {/* Features */}
-          <Card className="bg-card border-border p-8">
-            <h2 className="text-2xl font-bold mb-4">Why TruthVerify?</h2>
+          <div className="apple-card p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-5">Why TruthVerify?</h2>
             <ul className="space-y-3">
-              <li className="flex gap-3">
-                <span className="text-accent font-bold">✓</span>
-                <span className="text-muted-foreground">Powered by advanced Google Gemini AI technology</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent font-bold">✓</span>
-                <span className="text-muted-foreground">Comprehensive credibility scoring system</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent font-bold">✓</span>
-                <span className="text-muted-foreground">Detailed risk assessments and recommendations</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent font-bold">✓</span>
-                <span className="text-muted-foreground">User-friendly interface for quick analysis</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent font-bold">✓</span>
-                <span className="text-muted-foreground">Completely free and accessible to everyone</span>
-              </li>
+              {[
+                'Powered by advanced Google Gemini AI technology',
+                'Comprehensive credibility scoring system (0–100)',
+                'Detailed risk assessments and personalized recommendations',
+                'Clean, intuitive interface for effortless analysis',
+                'Completely free and accessible to everyone',
+                'No account or sign-up required',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckIcon className="w-3 h-3 text-primary" />
+                  </div>
+                  <span className="text-sm text-muted-foreground">{item}</span>
+                </li>
+              ))}
             </ul>
-          </Card>
+          </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/50 py-8 mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShieldCheckIcon className="w-5 h-5 text-primary" />
-              <span className="font-semibold">TruthVerify</span>
-            </div>
-            <p className="text-sm text-muted-foreground">© 2025 TruthVerify. Detecting misinformation together.</p>
+      <footer className="border-t border-border/60 py-10 px-6 mt-8">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheckIcon className="w-4 h-4 text-primary" />
+            <span className="text-sm font-semibold text-foreground">TruthVerify</span>
           </div>
+          <div className="flex items-center gap-6">
+            <Link href="/detect" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Detect</Link>
+            <Link href="/contact" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Contact</Link>
+          </div>
+          <p className="text-xs text-muted-foreground">© 2025 TruthVerify. All rights reserved.</p>
         </div>
       </footer>
     </div>
